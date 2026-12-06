@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>덜태움 | 항차 증빙 원장</title>
+<meta name="description" content="선박 탄소저감 설비가 실제로 줄인 연료만큼만 배분액을 확정하는 솔라나 프로그램의 시연입니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23083c46'/%3E%3Cpath d='M6 20h20' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M8 20v-7h4v7M14 20v-11h4v11M20 20v5h4v-5' fill='%2373d2c0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#app">시연으로 바로 가기</a>
+<header class="bar">
+  <span class="mark">덜태움</span>
+  <span class="status" id="status" role="status">로컬 솔라나 VM 준비 중</span>
+</header>
+<main id="app">
+  <section class="lead" aria-labelledby="h">
+    <h1 id="h">덜 태운 만큼만 배분됩니다</h1>
+    <p>선박 탄소저감 설비의 절감 실적을 항차마다 증빙하고, 확인된 양만 배분액으로 확정하는 원장입니다.</p>
+  </section>
+
+  <section class="scene" aria-live="polite">
+    <div class="steps" id="steps" role="tablist" aria-label="장면"></div>
+    <div class="say">
+      <h2 id="st"></h2>
+      <p id="sd"></p>
+    </div>
+    <div class="go">
+      <button class="primary" id="next">다음 장면</button>
+      <button class="plain" id="reset">처음부터</button>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="panel fleet" aria-labelledby="hf">
+      <h2 id="hf">항차별 순절감</h2>
+      <div class="keys" aria-hidden="true">
+        <span><i class="k save"></i>확정된 절감</span><span><i class="k loss"></i>확정된 손실</span>
+        <span><i class="k wait"></i>이의제기 기간</span><span><i class="k held"></i>보류</span>
+      </div>
+      <div id="chart"></div>
+      <dl class="sum" id="sum"></dl>
+    </section>
+    <section class="panel log" aria-labelledby="hl">
+      <h2 id="hl">실행 기록</h2>
+      <p class="hint" id="logcount"></p>
+      <ol id="log" tabindex="0" aria-label="트랜잭션 실행 기록"></ol>
+    </section>
+    <section class="panel quarter" aria-labelledby="hq">
+      <h2 id="hq">분기 마감 원장</h2>
+      <div id="quarter"></div>
+    </section>
+    <section class="panel recon" aria-labelledby="hr">
+      <h2 id="hr">연계장부 대조</h2>
+      <p class="hint">실명정보는 계좌관리기관의 연계장부에만 있고, 원장에는 참조 해시만 있습니다.</p>
+      <div id="recon"></div>
+      <label class="check"><input type="checkbox" id="tamper"> 연계장부 한 줄을 몰래 고쳐 보기</label>
+    </section>
+    <section class="panel try" aria-labelledby="ht">
+      <h2 id="ht">직접 속여 보기</h2>
+      <p class="hint">선사 입장에서 숫자를 바꿔 신고해 보세요. 검증기관은 실제 값을 측정합니다.</p>
+      <form id="form">
+        <label>선박<select name="ship"><option value="0">시험선 가</option><option value="1">시험선 나</option><option value="2">시험선 다</option></select></label>
+        <label>항해 일수<input name="days" type="number" min="1" max="60" value="20" required></label>
+        <label>속력(노트)<input name="knots" type="number" min="6" max="20" step="0.1" value="13" required></label>
+        <label>실제 절감률(%)<input name="save" type="number" min="-20" max="20" step="0.1" value="5" required></label>
+        <label>연료 줄여 적기(%)<input name="shave" type="number" min="0" max="30" step="0.1" value="0" required></label>
+        <label>거리 부풀리기(%)<input name="pad" type="number" min="0" max="30" step="0.1" value="0" required></label>
+        <label>건너뛸 일수<input name="gap" type="number" min="0" max="30" value="0" required></label>
+        <div class="acts">
+          <button class="primary" type="submit">항차 신고</button>
+          <button class="plain" type="button" data-act="settle">3일 뒤 확정</button>
+          <button class="plain" type="button" data-act="resolve">보류 해소</button>
+          <button class="plain" type="button" data-act="close">분기 마감</button>
+        </div>
+      </form>
+      <p class="err" id="err" role="alert"></p>
+    </section>
+  </div>
+</main>
+<footer>
+  <p>선박, 권리자, 금액, 항차 값은 모두 시험용 가상 자료입니다. 실제 증권의 청약이나 거래를 권유하지 않으며, 어떤 네트워크에도 접속하지 않는 로컬 솔라나 VM에서 실행됩니다.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

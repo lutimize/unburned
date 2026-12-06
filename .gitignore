@@ -1,0 +1,8 @@
+.venv/
+shots/
+docs/pg/
+docs/vf/
+docs/*.png
+program/target/
+__pycache__/
+.pytest_cache/

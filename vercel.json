@@ -1,0 +1,3 @@
+{
+  "functions": { "api/run.py": { "includeFiles": "chain/**", "maxDuration": 10 } }
+}
